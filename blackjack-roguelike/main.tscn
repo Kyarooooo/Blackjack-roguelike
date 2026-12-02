@@ -1,10 +1,18 @@
 [gd_scene format=3 uid="uid://cpg2dfrkcce1x"]
 
 [ext_resource type="Script" uid="uid://bcphyvs5bshge" path="res://Main.gd" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://bp5k04lg7ko4v" path="res://icon.svg" id="2_0xm2m"]
 [ext_resource type="Script" uid="uid://fx45i7sy41ml" path="res://card_manager.gd" id="2_h2yge"]
+[ext_resource type="Script" uid="uid://c7otre5nx2pde" path="res://deck.gd" id="3_h2yge"]
 
 [node name="Main" type="Node2D" unique_id=2068823028]
 script = ExtResource("1_ig7tw")
 
 [node name="Card manager" type="Node2D" parent="." unique_id=2037272798]
 script = ExtResource("2_h2yge")
+
+[node name="Deck" type="Node2D" parent="." unique_id=736693809]
+script = ExtResource("3_h2yge")
+
+[node name="Deck_image" type="Sprite2D" parent="Deck" unique_id=780445588]
+texture = ExtResource("2_0xm2m")
