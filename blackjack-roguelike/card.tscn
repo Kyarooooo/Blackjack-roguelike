@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://1uews00o415b"]
 
 [ext_resource type="Texture2D" uid="uid://bp5k04lg7ko4v" path="res://icon.svg" id="1_kikvd"]
+[ext_resource type="Script" uid="uid://dsim8kbysic48" path="res://card.gd" id="1_rjlel"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_44saq"]
 size = Vector2(128, 128)
 
 [node name="Card" type="Node2D" unique_id=1555936961]
+script = ExtResource("1_rjlel")
 
 [node name="Card image" type="Sprite2D" parent="." unique_id=1269812024]
 texture = ExtResource("1_kikvd")

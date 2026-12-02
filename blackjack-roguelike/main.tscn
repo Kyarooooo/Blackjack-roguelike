@@ -2,12 +2,9 @@
 
 [ext_resource type="Script" uid="uid://bcphyvs5bshge" path="res://Main.gd" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://fx45i7sy41ml" path="res://card_manager.gd" id="2_h2yge"]
-[ext_resource type="PackedScene" uid="uid://1uews00o415b" path="res://card.tscn" id="3_1bvp3"]
 
 [node name="Main" type="Node2D" unique_id=2068823028]
 script = ExtResource("1_ig7tw")
 
 [node name="Card manager" type="Node2D" parent="." unique_id=2037272798]
 script = ExtResource("2_h2yge")
-
-[node name="Card" parent="Card manager" unique_id=1555936961 instance=ExtResource("3_1bvp3")]
