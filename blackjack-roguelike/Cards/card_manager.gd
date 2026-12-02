@@ -1,11 +1,12 @@
 extends Node2D
 
-const CARD_SCENE_PATH = "res://card.tscn"
+const CARD_SCENE_PATH = "res://Cards/card.tscn"
 const hand_y = 800
 const card_distance = 160
 
 var card_scene = preload(CARD_SCENE_PATH)
 var center_screen_x
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
