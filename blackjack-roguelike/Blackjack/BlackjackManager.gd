@@ -1,77 +1,258 @@
+
 extends Node2D
 
-@onready var typebar_ref = $"../view/TypeBarLock/TypeBar"
-@onready var hit_ref = $"../view/ActionLock/Hit"
-@onready var double_ref = $"../view/ActionLock/Double"
-@onready var stand_ref = $"../view/ActionLock/Stand"
+@onready var typebar_button = $"../view/TypeBarLock/TypeBar"
+@onready var hit_button = $"../view/ActionLock/Hit"
+@onready var double_button = $"../view/ActionLock/Double"
+@onready var stand_button = $"../view/ActionLock/Stand"
+
+@onready var card_manager = $"../Card manager"
+@onready var dealer_manager = $"../Dealer card manager"
 
 # Game state
-var game_state = "player_turn"
+var game_state = "betting"
 
 # Blackjack variables
 var hand_value = 0
+var dealer_value = 0
 var chips_count = 100
 var chips_wagered = 0
 
+
 func _ready() -> void:
-	typebar_ref.visible = false
-	hit_ref.visible = false
-	double_ref.visible = false
-	stand_ref.visible = false
-	typebar_ref.text_submitted.connect(bet_submitted)
-	hit_ref.pressed.connect(hit)
-	double_ref.pressed.connect(double)
-	stand_ref.pressed.connect(stand)
+	typebar_button.visible = false
+	hit_button.visible = false
+	double_button.visible = false
+	stand_button.visible = false
+
+	typebar_button.text_submitted.connect(bet_submitted)
+	hit_button.pressed.connect(hit)
+	double_button.pressed.connect(double)
+	stand_button.pressed.connect(stand)
+
 	bet()
 
 
+#Round start + deal
+func start_round() -> void:
+	game_state = "player_turn"
+
+	# Deal two cards to each hand
+	for i in range(2):
+		card_manager.add_player_card(
+			card_manager.player_cards,
+			card_manager.deck
+		)
+
+		await get_tree().create_timer(0.25).timeout
+
+		dealer_manager.add_dealer_card(
+			dealer_manager.dealer_cards,
+			card_manager.deck
+		)
+
+		await get_tree().create_timer(0.25).timeout
+
+	update_hand_values()
+
+	hit_button.visible = true
+	double_button.visible = true
+	stand_button.visible = true
+
+	print("Player hand: ", hand_value)
+	print("Dealer hand: ", dealer_value)
+
+
+#Player actions
+
 # Hit action
-func hit():
+func hit() -> void:
 	if game_state != "player_turn":
 		return
-	$"../Card manager".add_player_card(
-		$"../Card manager".player_cards,
-		$"../Card manager".deck
+
+	if card_manager.deck.is_empty():
+		return
+
+	card_manager.add_player_card(
+		card_manager.player_cards,
+		card_manager.deck
 	)
-	# Check hand value (placeholder)
-	if hand_value >= 22:
-		game_state = "defeat"
-		print("Busted")
-	return
+
+	await get_tree().create_timer(0.25).timeout
+
+	update_hand_values()
+
+	print("Player hand: ", hand_value)
+
+	if hand_value > 21:
+		game_state = "round_over"
+		hide_action_buttons()
+		print("Player busted!")
+		print("Dealer wins!")
+		return
 
 
 # Stand action
-func stand():
+func stand() -> void:
 	if game_state != "player_turn":
 		return
 
+	hide_action_buttons()
+
 	game_state = "dealer_turn"
-	print("Stand")
+	print("Player stands")
+
+	await dealer_play()
 
 
 # Double action
-func double():
+func double() -> void:
 	if game_state != "player_turn":
 		return
-	
-	chips_wagered = chips_wagered * 2
-	hit()
 
+	# Check whether player can afford to double
+	if chips_count < chips_wagered:
+		print("Not enough chips to double!")
+		return
+
+	chips_count -= chips_wagered
+	chips_wagered *= 2
+
+	# Draw exactly one card
+	await hit()
+
+	# Automatically stand if player hasn't busted
 	if game_state == "player_turn":
 		stand()
 
-#player bet
-func bet() -> void:
-	typebar_ref.visible = true
+	print("Wager: ", chips_wagered)
 
-#sets the chips_wagered to the input if it is valid
-func bet_submitted(bet) -> void:
-	if bet.is_valid_int():
-		chips_wagered = bet
-		typebar_ref.visible = false
-		hit_ref.visible = true
-		double_ref.visible = true
-		stand_ref.visible = true
+
+#Dealer
+func dealer_play() -> void:
+	if game_state != "dealer_turn":
+		return
+
+	print("Dealer's turn")
+
+	# Dealer draws until reaching 17 or higher
+	update_hand_values()
+
+	while dealer_value < 17:
+
+		if game_state != "dealer_turn":
+			return
+
+		if card_manager.deck.is_empty():
+			break
+
+		print("Dealer hits")
+
+		dealer_manager.add_dealer_card(
+			dealer_manager.dealer_cards,
+			card_manager.deck
+		)
+
+		await get_tree().create_timer(0.25).timeout
+
+		update_hand_values()
+
+		print("Dealer hand: ", dealer_value)
+
+	print("Dealer stands at: ", dealer_value)
+
+	check_winner()
+
+
+
+#Hand values
+func calculate_hand_value(cards: Array) -> int:
+	var total = 0
+	var aces = 0
+
+	for card in cards:
+		var card_parts = card.name.split("_")
+		var card_number = int(card_parts[1])
+
+		if card_number == 1:
+			# Ace
+			total += 11
+			aces += 1
+
+		elif card_number >= 11:
+			# Jack, Queen or King
+			total += 10
+
+		else:
+			total += card_number
+
+	# Aces can be either 11 or 1 depending on the players hand value
+	while total > 21 and aces > 0:
+		total -= 10
+		aces -= 1
+
+	return total
+
+
+func update_hand_values() -> void:
+	hand_value = calculate_hand_value(card_manager.player_cards)
+	dealer_value = calculate_hand_value(dealer_manager.dealer_cards)
+
+
+
+# Win/lose
+func check_winner() -> void:
+	update_hand_values()
+
+	game_state = "round_over"
+
+	print("Player: ", hand_value)
+	print("Dealer: ", dealer_value)
+
+	if dealer_value > 21:
+		print("Dealer busted! Player wins!")
+
+	elif hand_value > dealer_value:
+		print("Player wins!")
+
+	elif dealer_value > hand_value:
+		print("Dealer wins!")
+
 	else:
+		print("Draw")
+
+
+
+#Betting
+func bet() -> void:
+	typebar_button.visible = true
+
+
+func bet_submitted(wager_text) -> void:
+	if not wager_text.is_valid_int():
 		bet()
-	typebar_ref.clear()
+		typebar_button.clear()
+		return
+
+	var wager = int(wager_text)
+
+	if wager <= 0 or wager > chips_count:
+		print("Invalid bet!")
+		typebar_button.clear()
+		bet()
+		return
+
+	chips_wagered = wager
+	chips_count -= chips_wagered
+
+	typebar_button.visible = false
+	typebar_button.clear()
+
+	start_round()
+
+
+#Hide buttons for ui purposes
+func hide_action_buttons() -> void:
+	hit_button.visible = false
+	double_button.visible = false
+	stand_button.visible = false
