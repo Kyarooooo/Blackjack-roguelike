@@ -1,5 +1,9 @@
-
 extends Node2D
+
+@onready var typebar_ref = $"../view/TypeBarLock/TypeBar"
+@onready var hit_ref = $"../view/ActionLock/Hit"
+@onready var double_ref = $"../view/ActionLock/Double"
+@onready var stand_ref = $"../view/ActionLock/Stand"
 
 # Game state
 var game_state = "player_turn"
@@ -10,18 +14,19 @@ var chips_count = 100
 var chips_wagered = 0
 
 func _ready() -> void:
-	get_node("TypeBar").visible = false
-	get_node("TypeBar").text_submitted.connect(bet_submitted)
+	typebar_ref.visible = false
+	hit_ref.visible = false
+	double_ref.visible = false
+	stand_ref.visible = false
+	typebar_ref.text_submitted.connect(bet_submitted)
+	hit_ref.pressed.connect(hit)
+	double_ref.pressed.connect(double)
+	stand_ref.pressed.connect(stand)
 	bet()
-	get_node("Hit").pressed.connect(hit)
-	get_node("Double").pressed.connect(double)
-	get_node("Stand").pressed.connect(stand)
 
 
 # Hit action
 func hit():
-	
-	get_node("Hit").visible = true
 	if game_state != "player_turn":
 		return
 	$"../Card manager".add_player_card(
@@ -37,7 +42,6 @@ func hit():
 
 # Stand action
 func stand():
-	get_node("Stand").visible = true
 	if game_state != "player_turn":
 		return
 
@@ -47,7 +51,6 @@ func stand():
 
 # Double action
 func double():
-	get_node("Double").visible = true
 	if game_state != "player_turn":
 		return
 	
@@ -59,13 +62,16 @@ func double():
 
 #player bet
 func bet() -> void:
-	get_node("TypeBar").visible = true
+	typebar_ref.visible = true
 
 #sets the chips_wagered to the input if it is valid
 func bet_submitted(bet) -> void:
 	if bet.is_valid_int():
 		chips_wagered = bet
-		get_node("TypeBar").visible = false
+		typebar_ref.visible = false
+		hit_ref.visible = true
+		double_ref.visible = true
+		stand_ref.visible = true
 	else:
 		bet()
-	get_node("TypeBar").clear()
+	typebar_ref.clear()

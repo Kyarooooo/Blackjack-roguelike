@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://bcphyvs5bshge" path="res://Main.gd" id="1_ig7tw"]
 [ext_resource type="Texture2D" uid="uid://bp5k04lg7ko4v" path="res://icon.svg" id="2_0xm2m"]
 [ext_resource type="Script" uid="uid://fx45i7sy41ml" path="res://Cards/card_manager.gd" id="2_h2yge"]
-[ext_resource type="Script" uid="uid://c7otre5nx2pde" path="res://Cards/deck.gd" id="3_h2yge"]
 [ext_resource type="Script" uid="uid://gndfiaq1usi0" path="res://Blackjack/BlackjackManager.gd" id="5_lquwl"]
 
 [sub_resource type="GDScript" id="GDScript_lquwl"]
@@ -20,49 +19,93 @@ func _process(delta: float) -> void:
 	pass
 "
 
+[sub_resource type="GDScript" id="GDScript_1bvp3"]
+script/source = "extends Node2D
+
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
 [node name="Main" type="Node2D" unique_id=2068823028]
 script = ExtResource("1_ig7tw")
 
-[node name="Card manager" type="Node2D" parent="." unique_id=2037272798]
-script = ExtResource("2_h2yge")
+[node name="view" type="CanvasLayer" parent="." unique_id=56455150]
 
-[node name="Deck" type="Node2D" parent="." unique_id=736693809]
-script = ExtResource("3_h2yge")
+[node name="TypeBarLock" type="HBoxContainer" parent="view" unique_id=1351801123]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -68.0
+offset_top = -82.0
+offset_right = 132.0
+offset_bottom = -27.0
+grow_horizontal = 2
+grow_vertical = 0
 
-[node name="Deck_image" type="Sprite2D" parent="Deck" unique_id=780445588]
-texture = ExtResource("2_0xm2m")
-
-[node name="BlackjackManager" type="Node2D" parent="." unique_id=694058]
-script = ExtResource("5_lquwl")
-
-[node name="TypeBar" type="LineEdit" parent="BlackjackManager" unique_id=162147203]
-offset_left = 664.0
-offset_top = 497.0
-offset_right = 931.0
-offset_bottom = 586.0
+[node name="TypeBar" type="LineEdit" parent="view/TypeBarLock" unique_id=162147203]
+layout_mode = 2
 theme_override_font_sizes/font_size = 34
 placeholder_text = "bet"
 emoji_menu_enabled = false
 virtual_keyboard_type = 2
 script = SubResource("GDScript_lquwl")
+metadata/_edit_use_anchors_ = true
 
-[node name="Hit" type="Button" parent="BlackjackManager" unique_id=1216681865]
-offset_left = 613.0
-offset_top = 408.0
-offset_right = 720.0
-offset_bottom = 493.0
+[node name="ActionLock" type="HBoxContainer" parent="view" unique_id=599565929]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -78.0
+offset_top = -58.0
+offset_right = 78.0
+offset_bottom = -27.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Hit" type="Button" parent="view/ActionLock" unique_id=1216681865]
+layout_mode = 2
 text = "Hit"
+metadata/_edit_use_anchors_ = true
 
-[node name="Double" type="Button" parent="BlackjackManager" unique_id=60201002]
-offset_left = 726.0
-offset_top = 408.0
-offset_right = 844.0
-offset_bottom = 493.0
+[node name="Double" type="Button" parent="view/ActionLock" unique_id=60201002]
+layout_mode = 2
 text = "Double"
+metadata/_edit_use_anchors_ = true
 
-[node name="Stand" type="Button" parent="BlackjackManager" unique_id=1475477926]
-offset_left = 852.0
-offset_top = 409.0
-offset_right = 953.0
-offset_bottom = 493.0
+[node name="Stand" type="Button" parent="view/ActionLock" unique_id=1475477926]
+layout_mode = 2
 text = "Stand"
+metadata/_edit_use_anchors_ = true
+
+[node name="DeckLock" type="HBoxContainer" parent="view" unique_id=214190274]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Deck_image" type="Sprite2D" parent="view/DeckLock" unique_id=780445588]
+position = Vector2(9, 0)
+texture = ExtResource("2_0xm2m")
+
+[node name="Card manager" type="Node2D" parent="." unique_id=2037272798]
+script = ExtResource("2_h2yge")
+
+[node name="Deck" type="Node2D" parent="." unique_id=736693809]
+script = SubResource("GDScript_1bvp3")
+
+[node name="BlackjackManager" type="Node2D" parent="." unique_id=694058]
+script = ExtResource("5_lquwl")
