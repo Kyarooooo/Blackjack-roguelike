@@ -6,20 +6,17 @@ const card_distance = 160
 
 var card_scene = preload(CARD_SCENE_PATH)
 var center_screen_x
-
+var player_cards = []
+var deck = []
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	center_screen_x = get_viewport().size.x / 2
 	var cards_drawn = 0
-	var player_cards = []
-	var deck = []
 	add_deck(deck)
 	deck.shuffle()
 	add_player_card(player_cards,deck)
 	add_player_card(player_cards,deck)
-	print(deck)
-	print(player_cards)
 
 #adds the deck list
 func add_deck(deck) -> void:

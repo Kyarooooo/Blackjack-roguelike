@@ -36,12 +36,33 @@ texture = ExtResource("2_0xm2m")
 script = ExtResource("5_lquwl")
 
 [node name="TypeBar" type="LineEdit" parent="BlackjackManager" unique_id=162147203]
-offset_left = 797.0
-offset_top = 938.0
-offset_right = 1064.0
-offset_bottom = 1027.0
+offset_left = 664.0
+offset_top = 497.0
+offset_right = 931.0
+offset_bottom = 586.0
 theme_override_font_sizes/font_size = 34
 placeholder_text = "bet"
 emoji_menu_enabled = false
 virtual_keyboard_type = 2
 script = SubResource("GDScript_lquwl")
+
+[node name="Hit" type="Button" parent="BlackjackManager" unique_id=1216681865]
+offset_left = 613.0
+offset_top = 408.0
+offset_right = 720.0
+offset_bottom = 493.0
+text = "Hit"
+
+[node name="Double" type="Button" parent="BlackjackManager" unique_id=60201002]
+offset_left = 726.0
+offset_top = 408.0
+offset_right = 844.0
+offset_bottom = 493.0
+text = "Double"
+
+[node name="Stand" type="Button" parent="BlackjackManager" unique_id=1475477926]
+offset_left = 852.0
+offset_top = 409.0
+offset_right = 953.0
+offset_bottom = 493.0
+text = "Stand"

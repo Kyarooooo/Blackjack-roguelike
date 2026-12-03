@@ -10,32 +10,34 @@ var chips_count = 100
 var chips_wagered = 0
 
 func _ready() -> void:
-	# Wait for Card manager to initialize
-	await get_tree().process_frame
-	
 	get_node("TypeBar").visible = false
 	get_node("TypeBar").text_submitted.connect(bet_submitted)
 	bet()
+	get_node("Hit").pressed.connect(hit)
+	get_node("Double").pressed.connect(double)
+	get_node("Stand").pressed.connect(stand)
 
 
 # Hit action
-func hit() -> void:
+func hit():
+	
+	get_node("Hit").visible = true
 	if game_state != "player_turn":
 		return
-
-	get_node("../Card manager").add_player_card(
-		get_node("../Card manager").player_cards,
-		get_node("../Card manager").deck
+	$"../Card manager".add_player_card(
+		$"../Card manager".player_cards,
+		$"../Card manager".deck
 	)
-
 	# Check hand value (placeholder)
 	if hand_value >= 22:
 		game_state = "defeat"
 		print("Busted")
+	return
 
 
 # Stand action
-func stand() -> void:
+func stand():
+	get_node("Stand").visible = true
 	if game_state != "player_turn":
 		return
 
@@ -44,7 +46,8 @@ func stand() -> void:
 
 
 # Double action
-func double() -> void:
+func double():
+	get_node("Double").visible = true
 	if game_state != "player_turn":
 		return
 	
