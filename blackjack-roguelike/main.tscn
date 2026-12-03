@@ -6,6 +6,20 @@
 [ext_resource type="Script" uid="uid://c7otre5nx2pde" path="res://Cards/deck.gd" id="3_h2yge"]
 [ext_resource type="Script" uid="uid://gndfiaq1usi0" path="res://Blackjack/BlackjackManager.gd" id="5_lquwl"]
 
+[sub_resource type="GDScript" id="GDScript_lquwl"]
+script/source = "extends LineEdit
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
 [node name="Main" type="Node2D" unique_id=2068823028]
 script = ExtResource("1_ig7tw")
 
@@ -20,3 +34,14 @@ texture = ExtResource("2_0xm2m")
 
 [node name="BlackjackManager" type="Node2D" parent="." unique_id=694058]
 script = ExtResource("5_lquwl")
+
+[node name="TypeBar" type="LineEdit" parent="BlackjackManager" unique_id=162147203]
+offset_left = 797.0
+offset_top = 938.0
+offset_right = 1064.0
+offset_bottom = 1027.0
+theme_override_font_sizes/font_size = 34
+placeholder_text = "bet"
+emoji_menu_enabled = false
+virtual_keyboard_type = 2
+script = SubResource("GDScript_lquwl")

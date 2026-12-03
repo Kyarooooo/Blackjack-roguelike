@@ -12,6 +12,10 @@ var chips_wagered = 0
 func _ready() -> void:
 	# Wait for Card manager to initialize
 	await get_tree().process_frame
+	
+	get_node("TypeBar").visible = false
+	get_node("TypeBar").text_submitted.connect(bet_submitted)
+	bet()
 
 
 # Hit action
@@ -49,3 +53,16 @@ func double() -> void:
 
 	if game_state == "player_turn":
 		stand()
+
+#player bet
+func bet() -> void:
+	get_node("TypeBar").visible = true
+
+#sets the chips_wagered to the input if it is valid
+func bet_submitted(bet) -> void:
+	if bet.is_valid_int():
+		chips_wagered = bet
+		get_node("TypeBar").visible = false
+	else:
+		bet()
+	get_node("TypeBar").clear()
