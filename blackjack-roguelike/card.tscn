@@ -10,7 +10,6 @@ size = Vector2(93, 134)
 [node name="Card image" type="Sprite2D" parent="." unique_id=1269812024]
 scale = Vector2(1.7142857, 1.7142856)
 texture = ExtResource("2_rjlel")
-region_enabled = true
 region_rect = Rect2(56, 0, 56, 80)
 
 [node name="Area2D" type="Area2D" parent="." unique_id=658613654]

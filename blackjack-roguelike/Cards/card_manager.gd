@@ -57,5 +57,5 @@ func add_card_texture(card):
 	var sheet = preload("res://Cards/kerenel_Cards.png")
 	var atlas = AtlasTexture.new()
 	atlas.atlas = sheet
-	atlas.region = Rect2(int(card_info[1])*56, int(card_info[0])*80, 56, 80)
+	atlas.region = Rect2(int(card_info[1])*56, (int(card_info[0])-1)*80, 56, 80)
 	return atlas

@@ -31,6 +31,7 @@ func add_dealer_card(dealer_cards, deck) -> void:
 	add_child(new_card)
 	new_card.name = deck[0]
 	new_card.position = deck_position
+	new_card.get_node("Card image").texture = add_card_texture(new_card)
 	deck.remove_at(0)
 	dealer_cards.append(new_card)
 	update_card_positions(dealer_cards)
@@ -54,3 +55,11 @@ func calculate_card_pos(index, size):
 func move_card_to_position(card, new_position) -> void:
 	var tween = get_tree().create_tween()
 	tween.tween_property(card, "position", new_position, 0.2)
+
+func add_card_texture(card):
+	var card_info = card.name.split("_")
+	var sheet = preload("res://Cards/kerenel_Cards.png")
+	var atlas = AtlasTexture.new()
+	atlas.atlas = sheet
+	atlas.region = Rect2(int(card_info[1])*56, (int(card_info[0])-1)*80, 56, 80)
+	return atlas

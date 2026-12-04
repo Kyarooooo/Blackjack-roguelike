@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cpg2dfrkcce1x"]
 
 [ext_resource type="Script" uid="uid://bcphyvs5bshge" path="res://Main.gd" id="1_ig7tw"]
-[ext_resource type="Texture2D" uid="uid://bp5k04lg7ko4v" path="res://icon.svg" id="2_0xm2m"]
 [ext_resource type="Script" uid="uid://fx45i7sy41ml" path="res://Cards/card_manager.gd" id="2_h2yge"]
+[ext_resource type="Texture2D" uid="uid://dhxtm67eunlac" path="res://Cards/kerenel_Cards.png" id="2_lquwl"]
 [ext_resource type="Script" uid="uid://lbktvvbqpqvb" path="res://Dealer_card_manager.gd" id="4_lquwl"]
 [ext_resource type="Script" uid="uid://gndfiaq1usi0" path="res://Blackjack/BlackjackManager.gd" id="5_lquwl"]
 
@@ -100,7 +100,10 @@ offset_bottom = 40.0
 
 [node name="Deck_image" type="Sprite2D" parent="view/DeckLock" unique_id=780445588]
 position = Vector2(9, 0)
-texture = ExtResource("2_0xm2m")
+scale = Vector2(1.8, 1.8)
+texture = ExtResource("2_lquwl")
+region_enabled = true
+region_rect = Rect2(0, 160, 56, 80)
 
 [node name="Card manager" type="Node2D" parent="." unique_id=2037272798]
 script = ExtResource("2_h2yge")
