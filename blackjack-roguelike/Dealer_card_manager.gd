@@ -1,7 +1,7 @@
 
 extends Node2D
 
-const CARD_SCENE_PATH = "res://Cards/card.tscn"
+const CARD_SCENE_PATH = "res://card.tscn"
 const CARD_DISTANCE = 160
 
 @onready var deck_position = Vector2(get_viewport().size.x/2, get_viewport().size.y/2)

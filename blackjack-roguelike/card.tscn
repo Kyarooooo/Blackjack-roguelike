@@ -1,18 +1,20 @@
 [gd_scene format=3 uid="uid://5cqoirjyke71"]
 
-[ext_resource type="Texture2D" uid="uid://bp5k04lg7ko4v" path="res://icon.svg" id="1_kikvd"]
-[ext_resource type="Script" path="res://card.gd" id="1_rjlel"]
+[ext_resource type="Texture2D" uid="uid://dhxtm67eunlac" path="res://Cards/kerenel_Cards.png" id="2_rjlel"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_44saq"]
-size = Vector2(128, 128)
+size = Vector2(93, 134)
 
 [node name="Card" type="Node2D" unique_id=1555936961]
-script = ExtResource("1_rjlel")
 
 [node name="Card image" type="Sprite2D" parent="." unique_id=1269812024]
-texture = ExtResource("1_kikvd")
+scale = Vector2(1.7142857, 1.7142856)
+texture = ExtResource("2_rjlel")
+region_enabled = true
+region_rect = Rect2(56, 0, 56, 80)
 
 [node name="Area2D" type="Area2D" parent="." unique_id=658613654]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1999070093]
+position = Vector2(-0.5, 0)
 shape = SubResource("RectangleShape2D_44saq")
