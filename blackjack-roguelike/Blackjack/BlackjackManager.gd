@@ -85,11 +85,7 @@ func hit() -> void:
 	print("Player hand: ", hand_value)
 
 	if hand_value > 21:
-		game_state = "round_over"
-		hide_action_buttons()
-		print("Player busted!")
-		print("Dealer wins!")
-		return
+		check_winner()
 
 
 # Stand action
@@ -117,6 +113,8 @@ func double() -> void:
 
 	chips_count -= chips_wagered
 	chips_wagered *= 2
+	print("Double")
+	print("Wager: ", chips_wagered)
 
 	# Draw exactly one card
 	await hit()
@@ -125,7 +123,6 @@ func double() -> void:
 	if game_state == "player_turn":
 		stand()
 
-	print("Wager: ", chips_wagered)
 
 
 #Dealer
@@ -211,15 +208,31 @@ func check_winner() -> void:
 
 	if dealer_value > 21:
 		print("Dealer busted! Player wins!")
+		chips_wagered = chips_wagered * 2
+		chips_count = chips_count + chips_wagered
+	
+	elif hand_value > 21:
+		print("Player busted! Dealer wins!")
 
 	elif hand_value > dealer_value:
 		print("Player wins!")
+		chips_wagered = chips_wagered * 2
+		chips_count = chips_count + chips_wagered
 
 	elif dealer_value > hand_value:
 		print("Dealer wins!")
 
 	else:
 		print("Draw")
+		chips_count = chips_count + chips_wagered
+	chips_wagered = 0
+	#Temporarily disabled untill we make rounds work (DO NOT REMOVE)
+	#card_manager.player_cards = []
+	#dealer_manager.dealer_cards = []
+	#card_manager.update_card_positions(card_manager.player_cards)
+	#dealer_manager.update_card_positions(dealer_manager.dealer_cards)
+	#bet()
+	#start_round()
 
 
 

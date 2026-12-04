@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bcphyvs5bshge" path="res://Main.gd" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://fx45i7sy41ml" path="res://Cards/card_manager.gd" id="2_h2yge"]
 [ext_resource type="Texture2D" uid="uid://dhxtm67eunlac" path="res://Cards/kerenel_Cards.png" id="2_lquwl"]
-[ext_resource type="Script" uid="uid://lbktvvbqpqvb" path="res://Dealer_card_manager.gd" id="4_lquwl"]
+[ext_resource type="Script" uid="uid://lbktvvbqpqvb" path="res://Cards/Dealer_card_manager.gd" id="4_lquwl"]
 [ext_resource type="Script" uid="uid://gndfiaq1usi0" path="res://Blackjack/BlackjackManager.gd" id="5_lquwl"]
 
 [sub_resource type="GDScript" id="GDScript_lquwl"]
