@@ -1,4 +1,3 @@
-
 extends Node2D
 
 @onready var typebar_button = $"../view/TypeBarLock/TypeBar"
@@ -19,6 +18,8 @@ var chips_count = 100
 var chips_wagered = 0
 
 
+## Initializes the game interface, connects button signals
+## to their corresponding functions and starts the betting phase.
 func _ready() -> void:
 	typebar_button.visible = false
 	hit_button.visible = false
@@ -33,7 +34,10 @@ func _ready() -> void:
 	bet()
 
 
-#Round start + deal
+# Round start + deal
+## Starts a new round by dealing two cards to both the player
+## and the dealer, updating their hand values and displaying
+## the available player action buttons.
 func start_round() -> void:
 	game_state = "player_turn"
 
@@ -63,9 +67,12 @@ func start_round() -> void:
 	print("Dealer hand: ", dealer_value)
 
 
-#Player actions
+# Player actions
 
 # Hit action
+## Draws an additional card for the player.
+## Checks whether the player is allowed to draw and updates
+## the hand value. If the player exceeds 21, the round ends.
 func hit() -> void:
 	if game_state != "player_turn":
 		return
@@ -89,6 +96,9 @@ func hit() -> void:
 
 
 # Stand action
+## Ends the player's turn and hides the action buttons.
+## Changes the game state to the dealer's turn and starts
+## the dealer's automatic gameplay.
 func stand() -> void:
 	if game_state != "player_turn":
 		return
@@ -102,6 +112,9 @@ func stand() -> void:
 
 
 # Double action
+## Doubles the player's current wager if enough chips are available.
+## Draws exactly one additional card and automatically ends
+## the player's turn if they have not exceeded 21.
 func double() -> void:
 	if game_state != "player_turn":
 		return
@@ -125,7 +138,11 @@ func double() -> void:
 
 
 
-#Dealer
+# Dealer
+## Controls the dealer's turn.
+## The dealer automatically draws cards until their hand value
+## reaches at least 17. After the dealer finishes, the winner
+## of the round is determined.
 func dealer_play() -> void:
 	if game_state != "dealer_turn":
 		return
@@ -162,7 +179,14 @@ func dealer_play() -> void:
 
 
 
-#Hand values
+# Hand values
+## Calculates the total value of a hand based on the cards provided.
+## Number cards use their face value, face cards are worth 10,
+## and aces are initially worth 11.
+## If the hand exceeds 21, aces are reduced to a value of 1.
+##
+## @param cards: An array containing the cards in the hand.
+## @return: The calculated total value of the hand.
 func calculate_hand_value(cards: Array) -> int:
 	var total = 0
 	var aces = 0
@@ -191,6 +215,8 @@ func calculate_hand_value(cards: Array) -> int:
 	return total
 
 
+## Updates both the player's and dealer's hand values
+## by calculating the total value of their current cards.
 func update_hand_values() -> void:
 	hand_value = calculate_hand_value(card_manager.player_cards)
 	dealer_value = calculate_hand_value(dealer_manager.dealer_cards)
@@ -198,6 +224,10 @@ func update_hand_values() -> void:
 
 
 # Win/lose
+## Determines the winner of the current round by comparing
+## the player's and dealer's hand values.
+## Updates the player's chip balance depending on the result
+## and resets the wager after the round has finished.
 func check_winner() -> void:
 	update_hand_values()
 
@@ -210,7 +240,7 @@ func check_winner() -> void:
 		print("Dealer busted! Player wins!")
 		chips_wagered = chips_wagered * 2
 		chips_count = chips_count + chips_wagered
-	
+
 	elif hand_value > 21:
 		print("Player busted! Dealer wins!")
 
@@ -236,11 +266,18 @@ func check_winner() -> void:
 
 
 
-#Betting
+# Betting
+## Makes the betting input field visible so the player
+## can enter their wager before a new round begins.
 func bet() -> void:
 	typebar_button.visible = true
 
 
+## Validates the player's wager and starts a new round
+## if the entered amount is a valid positive integer
+## that does not exceed the player's available chips.
+##
+## @param wager_text: The wager entered by the player as text.
 func bet_submitted(wager_text) -> void:
 	if not wager_text.is_valid_int():
 		bet()
@@ -264,7 +301,10 @@ func bet_submitted(wager_text) -> void:
 	start_round()
 
 
-#Hide buttons for ui purposes
+# Hide buttons for UI purposes
+## Hides all player action buttons (Hit, Double and Stand).
+## Used when the player's turn has ended and the dealer's
+## turn begins.
 func hide_action_buttons() -> void:
 	hit_button.visible = false
 	double_button.visible = false
